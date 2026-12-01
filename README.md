@@ -1,6 +1,6 @@
-# Poems — Benedick Andrade
+# Benedick Andrade — poems
 
-A small static poetry site: plain text poems in, quiet HTML out. No JavaScript.
+A small static poetry site: plain text poems in, quiet HTML out. No JavaScript, no tracking.
 Same approach as the research site: Markdown/YAML content, one Python build script, GitHub Pages.
 
 ```
@@ -22,15 +22,17 @@ set `title` and `date`, and write the poem as plain text:
 - leading spaces indent a line (kept exactly)
 - `*italics*` work; straight quotes become curly ones
 - a line `* * *` makes a section break
-- optional: `place`, `epigraph`, `note` (an afterword), `hidden: true`
+- optional: `place`, `descriptor` (a few words under the title on the home page), `epigraph`,
+  `note` (an afterword), `published` (date it went up, for RSS), `hidden: true`
 
-Delete `content/poems/untitled.md` once you've added a real poem.
+Until the first poem exists, the home page says so and points to the RSS feed.
 
 ## Add someone else's poem
 
 - **Public domain** (in general, published before 1929 — check for the specific poem): add a file to
   `content/anthology/` with `author`, `year`, `source_url`, `source_label`, `public_domain: true` and the full text.
-- **Still in copyright:** don't paste the text. Add a link and your note to `content/elsewhere.yml`.
+- **Still in copyright:** don't paste the text. Add a link and a note to `content/elsewhere.yml`.
+  `pair: <anthology-slug>` also links it from that poem's page.
 
 ## Build, preview, deploy
 
@@ -45,4 +47,13 @@ Deploy: push this folder to a GitHub repository (e.g. `poems`), then **Settings 
 GitHub Actions**. The site appears at `https://bmandrade.github.io/poems/`. If you name the repository
 differently, change `base_url` in `content/site.yml`.
 
-The build also writes `feed.xml` (RSS of your poems), `sitemap.xml` and `robots.txt`.
+The build also writes `feed.xml` (RSS of your poems, with full text), `sitemap.xml` and `robots.txt`,
+and gives every page its own title, description, canonical URL, Open Graph tags and schema.org data.
+
+## Design, in one paragraph
+
+One typeface, EB Garamond, in three voices: roman for poems, italic for editorial asides,
+letter-spaced small capitals for navigation and metadata. Warm paper, near-black ink, one green
+for links. Verse is never justified; it sits as a left-aligned block centred on the page, narrower
+than the rest of the site, and wrapped lines hang under their first word so line breaks stay legible.
+All tokens (type, space, widths, colours) are CSS variables at the top of `static/style.css`.

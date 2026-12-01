@@ -1,106 +1,284 @@
-/* A small book on a screen: one Garamond, generous space, the poem in the middle,
-   nothing competing with it. No scripts, no motion. */
+/* ==========================================================================
+   Poems · Benedick Andrade
+   A small book on a screen. One typeface (EB Garamond) in three voices:
+   roman for the poems, italics for editorial asides, letter-spaced small
+   capitals for navigation and metadata. No scripts, no motion, no boxes.
+
+   1. Tokens          5. Contents (home)
+   2. Base            6. Reading page (poems)
+   3. Accessibility   7. Prose pages, footer
+   4. Masthead        8. Responsive, print
+   ========================================================================== */
+
+
+/* 1. Tokens ---------------------------------------------------------------- */
 
 :root {
-  --ink: #23221f;
-  --muted: #76716a;
-  --faint: #e6e1d8;
-  --paper: #fcfbf8;
-  --accent: #2f5a4b;
+  /* type */
+  --font-text: "EB Garamond", Garamond, "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --size-base: 1.3125rem;      /* 21px: Garamond runs small, so the body is set large */
+  --size-small: 0.875em;
+  --size-meta: 0.95rem;        /* small capitals */
+  --size-title: 2.5rem;        /* the name on the title page */
+  --size-poem-title: 1.85rem;
+  --leading: 1.55;             /* prose */
+  --leading-verse: 1.6;        /* verse: a little more air between lines */
+  --tracking-caps: 0.09em;
+
+  /* space (a single scale, so rhythm stays consistent) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.5rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+
+  /* widths */
+  --measure-site: 34rem;       /* lists and prose */
+  --measure-poem: 31rem;       /* verse: narrower, so long lines wrap gently */
+  --hang: 1.4em;               /* hanging indent for wrapped verse lines */
+  --indent-step: 0.5em;        /* one leading space in a poem file */
+
+  /* breakpoints, for reference: CSS variables can't be used inside @media,
+     so the same values are written out in section 8.
+     --bp-phone: 600px;  --bp-wide: 1400px; */
+
+  /* colour: warm paper, near-black ink, one green for links */
+  --paper: #faf8f3;
+  --ink: #1d1c19;
+  --muted: #6b665d;            /* 5.4:1 on paper */
+  --rule: #e2ddd2;
+  --accent: #2c5446;           /* 8.3:1 on paper */
   --todo-bg: #fff1bf;
   --todo-line: #a8820f;
-  --serif: "EB Garamond", Garamond, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
+
 @media (prefers-color-scheme: dark) {
-  :root { --ink: #e7e2d8; --muted: #a59f95; --faint: #33302b; --paper: #171614;
-          --accent: #9cc7b5; --todo-bg: #3d3416; --todo-line: #caa53a; }
+  :root {
+    --paper: #16150f;
+    --ink: #e8e3d8;
+    --muted: #a39d92;
+    --rule: #34312a;
+    --accent: #9fc9b7;
+    --todo-bg: #3d3416;
+    --todo-line: #caa53a;
+  }
 }
+
+
+/* 2. Base ------------------------------------------------------------------ */
 
 *, *::before, *::after { box-sizing: border-box; }
+
 html { -webkit-text-size-adjust: 100%; }
+
 body {
-  margin: 0 auto; max-width: 36rem; padding: 2.2rem 1.4rem 3rem;
-  background: var(--paper); color: var(--ink);
-  font-family: var(--serif); font-size: 1.3125rem; line-height: 1.55;
-  font-variant-numeric: oldstyle-nums proportional-nums; font-kerning: normal;
+  margin: 0 auto;
+  max-width: calc(var(--measure-site) + 2 * var(--space-4));
+  padding: var(--space-5) var(--space-4) var(--space-5);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: var(--size-base);
+  line-height: var(--leading);
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  font-variant-numeric: oldstyle-nums proportional-nums;
   text-rendering: optimizeLegibility;
 }
-@media (max-width: 600px) { body { font-size: 1.1875rem; padding: 1.4rem 1.15rem 2.5rem; } }
 
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .16em;
-    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+h1, h2, h3 { font-weight: 500; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0 0 var(--space-3); }
+em, i { font-style: italic; }
+
+a {
+  color: var(--accent);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
 a:hover { text-decoration-color: currentColor; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-.skip { position: absolute; left: -999px; top: .5rem; background: var(--ink); color: var(--paper); padding: .3rem .7rem; }
-.skip:focus { left: .5rem; }
 
-/* header and footer: small capitals, out of the way */
-header.site { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
-  gap: .3rem 1rem; margin-bottom: 3.5rem; font-variant: small-caps; letter-spacing: .05em; }
-header.site .title { color: var(--ink); text-decoration: none; font-size: 1.05rem; }
-header.site nav { display: flex; gap: 1.1rem; font-size: 1rem; }
-header.site nav a { color: var(--muted); text-decoration: none; padding: .35rem 0; }
-header.site nav a:hover { color: var(--ink); }
-footer.site { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--faint);
-  color: var(--muted); font-size: .9rem; text-align: center; }
-footer.site p { margin: .2rem 0; }
-footer.site a { color: var(--muted); }
-
-h1, h2, h3 { font-weight: 500; line-height: 1.2; }
-h1 { font-size: 2rem; margin: 0 0 1.5rem; text-align: center; text-wrap: balance; }
-h1.home { font-size: 2.6rem; margin-bottom: .2rem; letter-spacing: .01em; }
-h2 { font-size: 1rem; font-variant: small-caps; letter-spacing: .12em; text-transform: lowercase;
-  color: var(--muted); text-align: center; margin: 3.5rem 0 1.2rem; }
-h3 { font-size: 1.05rem; font-style: italic; font-weight: 400; margin: 2.4rem 0 .4rem; text-align: center; }
-p { margin: 0 0 1rem; }
-.subtitle { text-align: center; color: var(--muted); font-style: italic; margin: 0 0 2rem; }
-.intro { margin: 0 auto; max-width: 30rem; }
-.note { color: var(--muted); font-size: .95em; text-align: center; font-style: italic; }
-.empty { text-align: center; color: var(--muted); font-style: italic; }
-
-/* contents pages */
-ol.contents, ul.elsewhere { list-style: none; padding: 0; margin: 0 auto; max-width: 28rem; }
-ol.contents li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
-  padding: .3rem 0; border-bottom: 1px dotted var(--faint); }
-ol.contents a { text-decoration: none; color: var(--ink); }
-ol.contents a:hover { color: var(--accent); }
-.year, .by { color: var(--muted); font-size: .88em; white-space: nowrap; }
-.by { font-style: italic; white-space: normal; text-align: right; }
-ul.elsewhere li { margin-bottom: .9rem; }
-ul.elsewhere .why { display: block; color: var(--muted); font-size: .92em; }
-
-/* the poem */
-article.poem { margin: 0 auto; }
-.attribution { text-align: center; font-variant: small-caps; letter-spacing: .06em; color: var(--muted);
-  margin: -1rem 0 2rem; }
-.epigraph { font-style: italic; color: var(--muted); max-width: 24rem; margin: 0 auto 2rem; font-size: .95em; }
-.verse { width: fit-content; max-width: 100%; margin: 0 auto; }
-.stanza { margin: 0 0 1.25em; }
-.line { display: block; padding-left: calc(1.4em + var(--i, 0) * .45em); text-indent: -1.4em; }
-.line:empty::after { content: "\00a0"; }
-hr.break { border: 0; margin: 1.6em auto; text-align: center; }
-hr.break::after { content: "*  *  *"; color: var(--muted); letter-spacing: .3em; white-space: pre; }
-.colophon { margin-top: 2rem; text-align: center; color: var(--muted); font-size: .9em; font-style: italic; }
-aside.afterword { margin: 3rem auto 0; max-width: 30rem; padding-top: 1.2rem; border-top: 1px solid var(--faint);
-  font-size: .95em; color: var(--muted); }
-nav.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; margin-top: 3.5rem;
-  font-size: .95rem; font-variant: small-caps; letter-spacing: .04em; }
-nav.pager span:last-child { text-align: right; }
-nav.pager a { color: var(--muted); text-decoration: none; padding: .4rem 0; display: inline-block; }
-nav.pager a:hover { color: var(--accent); }
-@media (max-width: 600px) {
-  nav.pager { grid-template-columns: 1fr 1fr; }
-  nav.pager > a { grid-column: 1 / -1; grid-row: 2; text-align: center; }
+/* Small capitals: the voice of navigation and metadata. */
+.caps, .masthead, .kicker, .contents-section h2, .byline, .pager, .colophon-site > p:first-child {
+  font-variant-caps: all-small-caps;
+  letter-spacing: var(--tracking-caps);
+  font-variant-numeric: lining-nums;
 }
 
-.prose { max-width: 30rem; margin: 0 auto; }
+/* External links carry a small raised arrow. */
+.ext-mark { font-size: 0.7em; vertical-align: 0.35em; margin-left: 0.12em; text-decoration: none;
+  display: inline-block; font-variant: normal; letter-spacing: 0; }
 
+
+/* 3. Accessibility --------------------------------------------------------- */
+
+.skip {
+  position: absolute; left: -999px; top: var(--space-2);
+  background: var(--ink); color: var(--paper); padding: var(--space-1) var(--space-3);
+}
+.skip:focus { left: var(--space-2); }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+}
+
+
+/* 4. Masthead -------------------------------------------------------------- */
+
+.masthead {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-7);
+  font-size: var(--size-meta);
+}
+.home .masthead { justify-content: flex-end; }   /* the title page carries the name */
+.masthead-name { color: var(--ink); text-decoration: none; }
+.masthead-nav { display: flex; gap: var(--space-4); }
+.masthead-nav a {
+  color: var(--muted); text-decoration: none;
+  padding: var(--space-2) 0;                       /* taller tap target */
+}
+.masthead-nav a:hover, .masthead-nav a[aria-current] { color: var(--ink); }
+.masthead-nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--rule);
+  text-underline-offset: 0.35em; }
+
+
+/* 5. Contents (home) ------------------------------------------------------- */
+
+.title-page { text-align: center; margin-bottom: var(--space-7); }
+.title-page h1 { font-size: var(--size-title); letter-spacing: 0.005em; }
+.title-page .tagline { margin-top: var(--space-3); color: var(--muted); font-style: italic; }
+
+.contents-section { margin-bottom: var(--space-6); }
+.contents-section h2 {
+  font-size: var(--size-meta); color: var(--muted);
+  padding-top: var(--space-3); border-top: 1px solid var(--rule);
+  margin-bottom: var(--space-4);
+}
+.section-intro { color: var(--muted); font-style: italic; margin-bottom: var(--space-4); }
+.empty { color: var(--muted); font-style: italic; }
+
+/* My poems: a table of contents, title left, year right. */
+ol.contents { list-style: none; margin: 0; padding: 0; }
+ol.contents li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--space-4);
+  padding: var(--space-2) 0;
+}
+ol.contents a { color: var(--ink); text-decoration: none; }
+ol.contents a:hover { color: var(--accent); }
+ol.contents .year { color: var(--muted); font-variant-numeric: oldstyle-nums; }
+ol.contents .descriptor { grid-column: 1 / -1; color: var(--muted); font-size: var(--size-small); font-style: italic; }
+
+/* Poems by others: a reading list. Title, then author and year in small caps, then a note. */
+.reading-list { list-style: none; margin: 0; padding: 0; }
+.reading-list li { margin-bottom: var(--space-5); }
+.reading-list li:last-child { margin-bottom: 0; }
+.reading-list .entry { margin: 0; font-size: 1.08em; }
+.reading-list .entry a { color: var(--ink); text-decoration-color: var(--rule); }
+.reading-list .entry a:hover { color: var(--accent); text-decoration-color: currentColor; }
+.reading-list .byline { margin: 0 0 var(--space-2); color: var(--muted); font-size: var(--size-meta); }
+.reading-list .note { margin: 0; color: var(--muted); font-size: var(--size-small); line-height: 1.5; }
+
+
+/* 6. Reading page (poems) -------------------------------------------------- */
+
+.poem-head { text-align: center; margin-bottom: var(--space-6); }
+.kicker { font-size: var(--size-meta); margin-bottom: var(--space-4); }
+.kicker a { color: var(--muted); text-decoration: none; }
+.kicker a:hover { color: var(--accent); }
+.poem-head h1 { font-size: var(--size-poem-title); }
+.poem-head .byline { margin: var(--space-3) 0 0; color: var(--muted); font-size: var(--size-meta); }
+.anthology .poem-head .byline { color: var(--ink); }   /* someone else's name is part of the title */
+
+.epigraph { max-width: 24rem; margin: 0 auto var(--space-5); font-style: italic; color: var(--muted);
+  font-size: var(--size-small); }
+
+/* The poem: a left-aligned block, centred as a whole on the page.
+   Never justified; line breaks and indents are the author's. */
+.verse { width: fit-content; max-width: min(100%, var(--measure-poem)); margin: 0 auto;
+  line-height: var(--leading-verse); text-align: left; hyphens: none; }
+.stanza { margin: 0 0 1.3em; }
+.stanza:last-child { margin-bottom: 0; }
+.line {
+  display: block;
+  padding-left: calc(var(--hang) + min(var(--indent, 0) * var(--indent-step), 38vw));
+  text-indent: calc(-1 * var(--hang));   /* wrapped continuations hang under the line */
+}
+.line:empty::after { content: "\00a0"; }
+hr.break { border: 0; height: auto; margin: 1.6em 0; text-align: center; overflow: visible; }
+hr.break::after { content: "\2042"; color: var(--muted); }
+
+.source { margin: var(--space-5) auto 0; text-align: center; color: var(--muted);
+  font-size: var(--size-small); font-style: italic; max-width: var(--measure-poem); }
+.source a { color: var(--muted); }
+
+.afterword { margin: var(--space-6) auto 0; max-width: var(--measure-poem);
+  padding-top: var(--space-4); border-top: 1px solid var(--rule);
+  color: var(--muted); font-size: var(--size-small); line-height: 1.5; }
+.afterword p:last-child { margin-bottom: 0; }
+
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4);
+  margin-top: var(--space-6); font-size: var(--size-meta); }
+.pager-next { text-align: right; }
+.pager a { color: var(--muted); text-decoration: none; display: inline-block; padding: var(--space-2) 0; }
+.pager a:hover { color: var(--accent); }
+
+
+/* 7. Prose pages, footer --------------------------------------------------- */
+
+.page h1 { font-size: var(--size-poem-title); text-align: center; margin-bottom: var(--space-5); }
+.prose { max-width: var(--measure-site); margin: 0 auto; }
+
+.colophon-site {
+  margin-top: var(--space-7); padding-top: var(--space-3); border-top: 1px solid var(--rule);
+  text-align: center; color: var(--muted); font-size: var(--size-meta);
+}
+.colophon-site p { margin: 0 0 var(--space-1); }
+.colophon-site a { color: var(--muted); }
+.colophon-site .rights { font-size: 0.85rem; font-style: italic; letter-spacing: 0; }
+
+/* Placeholders: loud on purpose. None should ship. */
 .todo { background: var(--todo-bg); border-bottom: 1px dashed var(--todo-line);
-  font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: .7em; font-style: normal;
-  font-variant: normal; letter-spacing: 0; padding: 0 .25rem; }
+  font: 0.75em/1.3 -apple-system, "Segoe UI", Arial, sans-serif; padding: 0 0.25rem; }
 .todo::before { content: "to fill in: "; font-weight: 600; }
 
+
+/* 8. Responsive, print ----------------------------------------------------- */
+
+/* phones (≤ --bp-phone) */
+@media (max-width: 600px) {
+  :root { --size-base: 1.1875rem; --size-title: 2.05rem; --size-poem-title: 1.6rem;
+          --space-6: 3rem; --space-7: 4rem; --hang: 1.1em; }
+  body { padding: var(--space-4) 1.15rem var(--space-5); }
+  .masthead { margin-bottom: var(--space-6); }
+  .masthead-nav { gap: var(--space-3); }
+}
+
+/* narrow phones: verse a touch smaller and indents shallower, so lines
+   built to be long wrap as rarely as possible */
+@media (max-width: 420px) {
+  .verse { font-size: 0.92em; }
+  :root { --indent-step: 0.3em; }
+}
+
+/* very wide screens (≥ --bp-wide): slightly larger type, same proportions */
+@media (min-width: 1400px) {
+  :root { --size-base: 1.4375rem; }
+}
+
 @media print {
-  header.site nav, footer.site, nav.pager, .skip { display: none; }
-  body { max-width: none; font-size: 12pt; }
+  .masthead, .pager, .skip, .colophon-site { display: none; }
+  body { max-width: none; font-size: 12pt; padding: 0; }
+  a { color: inherit; text-decoration: none; }
+  .poem { break-inside: avoid; }
 }

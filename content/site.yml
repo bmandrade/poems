@@ -1,22 +1,28 @@
-# Site settings.
-title: Poems
-subtitle: Benedick Andrade
-author: Benedick Andrade
-description: Poems by Benedick Andrade, and poems by others he keeps returning to.
-base_url: https://bmandrade.github.io/poems   # change if the repository has another name
+# Site settings. Everything visible on the home page is here or in the poem files.
 
-intro: >-
-  Poems I've written, and poems by others that I keep coming back to.
-  [[TODO: a line or two in your own words, or delete this placeholder]]
+name: Benedick Andrade
+tagline: Poems, fragments, and things I keep returning to.
+description: Poems by Benedick Andrade, and a short reading list of poems by others.
+base_url: https://bmandrade.github.io/poems   # change if the repository is renamed
+lang: en
 
 order: newest        # newest | oldest | manual (manual uses `position:` in each poem)
 
-poems_heading: Poems
-anthology_heading: Poems by others
-anthology_intro: Old enough to be in the public domain, so they're printed here in full.
-elsewhere_intro: Newer poems live where they were published. These are links, with a note on why.
+headings:
+  mine: My poems
+  others: Poems by others
+  elsewhere: Elsewhere
 
-links:
-  - {label: Research, url: "https://bmandrade.github.io/"}
+# Shown under "My poems" while there are none yet.
+mine_empty: None published here yet. The [RSS feed](feed.xml) will carry the first.
 
-rights: "Poems in the first section © Benedick Andrade. The others are in the public domain or linked to their publishers."
+others_intro: >-
+  A short reading list. These are old enough to be in the public domain,
+  so they are printed here in full, each with a note on where it first appeared.
+
+elsewhere_intro: Newer poems stay where they were published.
+
+research_url: https://bmandrade.github.io/
+email: benedick.andrade@studio.unibo.it
+
+rights: "Poems under “My poems” © Benedick Andrade. Poems by others are in the public domain or linked to where they were published."

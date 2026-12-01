@@ -1,41 +1,52 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ site.lang or 'en' }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if meta.title %}{{ meta.title }} · {% endif %}{{ site.title }}</title>
-<meta name="description" content="{{ meta.description | plain }}">
-<meta name="author" content="{{ site.author }}">
+<title>{{ meta.title }}</title>
+<meta name="description" content="{{ meta.description }}">
+<meta name="author" content="{{ site.name }}">
 <link rel="canonical" href="{{ meta.canonical }}">
-<meta property="og:title" content="{{ meta.title or site.title }}">
-<meta property="og:description" content="{{ meta.description | plain }}">
+<meta property="og:title" content="{{ meta.title }}">
+<meta property="og:description" content="{{ meta.description }}">
 <meta property="og:url" content="{{ meta.canonical }}">
 <meta property="og:type" content="{{ meta.og_type }}">
-<meta property="og:site_name" content="{{ site.title }}">
+<meta property="og:site_name" content="{{ site.name }}: poems">
+<meta property="og:locale" content="en_GB">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#fcfbf8">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16150f" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
-<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ root }}feed.xml">
+<link rel="alternate" type="application/rss+xml" title="{{ site.name }}: new poems" href="{{ root }}feed.xml">
 <link rel="preload" href="{{ root }}fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ root }}fonts/fonts.css">
 <link rel="stylesheet" href="{{ root }}style.css">
+{% if meta.ld %}<script type="application/ld+json">{{ meta.ld | tojson_safe }}</script>{% endif %}
 </head>
-<body>
+<body class="{% block bodyclass %}{% endblock %}">
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">
-  <a class="title" href="{{ root }}index.html">{{ site.title }}</a>
-  <nav aria-label="Main">
-    <a href="{{ root }}index.html#poems">Poems</a>
-    <a href="{{ root }}index.html#anthology">Others</a>
-    <a href="{{ root }}about.html">About</a>
+
+<header class="masthead">
+  {% if path != "index.html" %}<a class="masthead-name" href="{{ root }}index.html">{{ site.name }}</a>{% endif %}
+  <nav class="masthead-nav" aria-label="Main">
+    <a href="{{ root }}index.html#mine"{% if section == "mine" %} aria-current="true"{% endif %}>Poems</a>
+    <a href="{{ root }}index.html#others"{% if section == "others" %} aria-current="true"{% endif %}>Others</a>
+    <a href="{{ root }}about.html"{% if section == "about" %} aria-current="page"{% endif %}>About</a>
   </nav>
 </header>
+
 <main id="main">
 {% block main %}{% endblock %}
 </main>
-<footer class="site">
-  <p>{{ site.author }}{% for l in site.links %} · <a href="{{ l.url }}">{{ l.label }}</a>{% endfor %} · <a href="{{ root }}feed.xml">RSS</a></p>
-  {% if site.rights %}<p>{{ site.rights | md }}</p>{% endif %}
+
+<footer class="colophon-site">
+  <p>
+    {{ site.name }}
+    · <a href="{{ site.research_url }}">Research</a>
+    · <a href="{{ root }}feed.xml" type="application/rss+xml" aria-label="RSS feed of new poems">RSS</a>
+  </p>
+  <p class="rights">{{ site.rights | md }}</p>
 </footer>
 </body>
 </html>

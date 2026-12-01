@@ -5,7 +5,7 @@ year: 1865
 source_url: https://rpo.library.utoronto.ca/content/when-i-heard-learnd-astronomer
 source_label: Leaves of Grass (1891–92), via Representative Poetry Online
 public_domain: true
-note: "[[TODO: why this poem]]"
+note: "First published in *Drum-Taps* (1865), and later collected in *Leaves of Grass* in the cluster “By the Roadside.” Eight lines: a lecture on the stars, and a walk out of it."
 ---
 When I heard the learn'd astronomer,
 When the proofs, the figures, were ranged in columns before me,

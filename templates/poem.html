@@ -1,31 +1,37 @@
 {% extends "base.html" %}
+{% block bodyclass %}reading {{ poem.kind }}{% endblock %}
 {% block main %}
-<article class="poem">
-  <h1>{{ poem.title }}</h1>
-  {% if poem.kind == "anthology" %}
-  <p class="attribution">{{ poem.author }}{% if poem.year %} <span class="year">({{ poem.year }})</span>{% endif %}</p>
-  {% endif %}
+<article class="poem" aria-labelledby="poem-title">
+  <header class="poem-head">
+    <p class="kicker"><a href="{{ root }}index.html#{{ section }}">{{ site.headings.mine if poem.kind == "poem" else site.headings.others }}</a></p>
+    <h1 id="poem-title">{{ poem.title }}</h1>
+    {% if poem.kind == "poem" %}
+      {% if poem.date or poem.place %}<p class="byline">{{ poem.place or "" }}{% if poem.place and poem.date %}, {% endif %}{{ poem.date | year if poem.date else "" }}</p>{% endif %}
+    {% else %}
+      <p class="byline">{{ poem.author }}{% if poem.year %}, {{ poem.year }}{% endif %}</p>
+    {% endif %}
+  </header>
+
   {% if poem.epigraph %}<p class="epigraph">{{ poem.epigraph | md }}</p>{% endif %}
+
   <div class="verse">
 {{ poem_html }}
   </div>
-  {% if poem.kind == "poem" and (poem.date or poem.place) %}
-  <p class="colophon">{{ poem.place or "" }}{% if poem.place and poem.date %}, {% endif %}{{ poem.date | year if poem.date else "" }}</p>
-  {% endif %}
+
   {% if poem.kind == "anthology" and poem.source_url %}
-  <p class="colophon">Text: <a href="{{ poem.source_url }}">{{ poem.source_label or "source" }}</a>{% if poem.public_domain %} · public domain{% endif %}</p>
+  <p class="source">Text: <a class="ext" href="{{ poem.source_url }}">{{ poem.source_label or "source" }}&#8288;<span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only"> (external link)</span></a>{% if poem.public_domain %}. Public domain.{% endif %}</p>
   {% endif %}
 </article>
 
-{% if poem.note %}
+{% if note_html or pair %}
 <aside class="afterword" aria-label="Note">
-{{ poem.note | mdblock }}
+  {% if note_html %}{{ note_html }}{% endif %}
+  {% if pair %}<p>Read it with <a class="ext" href="{{ pair.url }}">{{ pair.title }}&#8288;<span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only"> (external link)</span></a>, by {{ pair.author }}.</p>{% endif %}
 </aside>
 {% endif %}
 
-<nav class="pager" aria-label="More poems">
-  <span>{% if prev %}<a href="{{ root }}{{ prev.url }}" rel="prev">← {{ prev.title }}</a>{% endif %}</span>
-  <a href="{{ root }}index.html#{{ 'poems' if poem.kind == 'poem' else 'anthology' }}">Contents</a>
-  <span>{% if next %}<a href="{{ root }}{{ next.url }}" rel="next">{{ next.title }} →</a>{% endif %}</span>
+<nav class="pager" aria-label="{{ 'My poems' if poem.kind == 'poem' else 'Poems by others' }}">
+  <span class="pager-prev">{% if prev %}<a href="{{ root }}{{ prev.url }}" rel="prev"><span aria-hidden="true">←</span> {{ prev.title }}</a>{% endif %}</span>
+  <span class="pager-next">{% if next %}<a href="{{ root }}{{ next.url }}" rel="next">{{ next.title }} <span aria-hidden="true">→</span></a>{% endif %}</span>
 </nav>
 {% endblock %}

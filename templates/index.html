@@ -1,39 +1,55 @@
 {% extends "base.html" %}
+{% block bodyclass %}home{% endblock %}
 {% block main %}
-<h1 class="home">{{ site.title }}</h1>
-{% if site.subtitle %}<p class="subtitle">{{ site.subtitle }}</p>{% endif %}
-<div class="intro">{{ site.intro | mdblock }}</div>
+<header class="title-page">
+  <h1>{{ site.name }}</h1>
+  <p class="tagline">{{ site.tagline }}</p>
+</header>
 
-<section id="poems" aria-labelledby="h-poems">
-<h2 id="h-poems">{{ site.poems_heading or "Poems" }}</h2>
-{% if poems %}
-<ol class="contents">
-{% for p in poems %}
-  <li><a href="{{ p.url }}">{{ p.title }}</a>{% if p.date %} <span class="year">{{ p.date | year }}</span>{% endif %}</li>
-{% endfor %}
-</ol>
-{% else %}
-<p class="empty">Nothing here yet.</p>
-{% endif %}
+<section id="mine" class="contents-section" aria-labelledby="h-mine">
+  <h2 id="h-mine">{{ site.headings.mine }}</h2>
+  {% if poems %}
+  <ol class="contents">
+  {% for p in poems %}
+    <li>
+      <a href="{{ p.url }}">{{ p.title }}</a>
+      {% if p.date %}<span class="year">{{ p.date | year }}</span>{% endif %}
+      {% if p.descriptor %}<span class="descriptor">{{ p.descriptor | md }}</span>{% endif %}
+    </li>
+  {% endfor %}
+  </ol>
+  {% else %}
+  <p class="empty">{{ site.mine_empty | md }}</p>
+  {% endif %}
 </section>
 
-<section id="anthology" aria-labelledby="h-anth">
-<h2 id="h-anth">{{ site.anthology_heading or "Poems by others" }}</h2>
-{% if site.anthology_intro %}<p class="note">{{ site.anthology_intro | md }}</p>{% endif %}
-<ol class="contents">
-{% for p in anthology %}
-  <li><a href="{{ p.url }}">{{ p.title }}</a> <span class="by">{{ p.author }}{% if p.year %}, {{ p.year }}{% endif %}</span></li>
-{% endfor %}
-</ol>
+<section id="others" class="contents-section others" aria-labelledby="h-others">
+  <h2 id="h-others">{{ site.headings.others }}</h2>
+  <p class="section-intro">{{ site.others_intro | md }}</p>
+  <ol class="reading-list">
+  {% for p in others %}
+    <li>
+      <p class="entry"><a href="{{ p.url }}">{{ p.title }}</a></p>
+      <p class="byline">{{ p.author }}{% if p.year %}, {{ p.year }}{% endif %}</p>
+      {% if p.note %}<p class="note">{{ p.note | md }}</p>{% endif %}
+    </li>
+  {% endfor %}
+  </ol>
+</section>
+
 {% if elsewhere %}
-<h3>Elsewhere</h3>
-<p class="note">{{ site.elsewhere_intro | md }}</p>
-<ul class="elsewhere">
-{% for e in elsewhere %}
-  <li>{% if e.url %}<a href="{{ e.url }}">{{ e.title | md }}</a>{% else %}{{ e.title | md }}{% endif %} <span class="by">{{ e.author | md }}</span>
-  {% if e.note %}<span class="why">{{ e.note | md }}</span>{% endif %}</li>
-{% endfor %}
-</ul>
-{% endif %}
+<section id="elsewhere" class="contents-section others" aria-labelledby="h-elsewhere">
+  <h2 id="h-elsewhere">{{ site.headings.elsewhere }}</h2>
+  <p class="section-intro">{{ site.elsewhere_intro | md }}</p>
+  <ul class="reading-list">
+  {% for e in elsewhere %}
+    <li>
+      <p class="entry"><a class="ext" href="{{ e.url }}">{{ e.title }}&#8288;<span class="ext-mark" aria-hidden="true">↗</span><span class="sr-only"> (external link)</span></a></p>
+      <p class="byline">{{ e.author }}{% if e.year %}, {{ e.year }}{% endif %}</p>
+      {% if e.note %}<p class="note">{{ e.note | md }}</p>{% endif %}
+    </li>
+  {% endfor %}
+  </ul>
 </section>
+{% endif %}
 {% endblock %}

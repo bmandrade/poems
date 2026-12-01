@@ -1,9 +1,10 @@
 ---
 title: About
+description: About Benedick Andrade and this collection of poems.
 ---
 
-I'm Benedick Andrade. By day I'm a physics student working on materials; my research lives at [bmandrade.github.io](https://bmandrade.github.io/). This site is for poems.
+I’m Benedick Andrade. I study physics and materials science, and my research is kept on a separate site, [bmandrade.github.io](https://bmandrade.github.io/).
 
-[[TODO: a few lines in your own words: why you write, what you read, anything else]]
+I also write poems. They are collected here, together with a few poems by others that I keep returning to.
 
-New poems appear in the [RSS feed](feed.xml). If you'd like to say something about one, email me at [benedick.andrade@studio.unibo.it](mailto:benedick.andrade@studio.unibo.it).
+New poems are announced in the [RSS feed](feed.xml). To write to me: [benedick.andrade@studio.unibo.it](mailto:benedick.andrade@studio.unibo.it).

@@ -5,7 +5,7 @@ year: 1891
 source_url: https://rpo.library.utoronto.ca/content/hope-thing-feathers-254
 source_label: Poems, Second Series (1891), via Representative Poetry Online
 public_domain: true
-note: "The text is the 1891 first printing, whose editors regularised Dickinson's punctuation; her manuscript uses dashes. [[TODO: why this poem]]"
+note: "Written around 1861 and published after Dickinson’s death in *Poems, Second Series* (1891). That first printing, given here, regularised her punctuation; her manuscript uses dashes."
 ---
 Hope is the thing with feathers
 That perches in the soul,
