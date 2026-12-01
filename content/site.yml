@@ -1,0 +1,22 @@
+# Site settings.
+title: Poems
+subtitle: Benedick Andrade
+author: Benedick Andrade
+description: Poems by Benedick Andrade, and poems by others he keeps returning to.
+base_url: https://bmandrade.github.io/poems   # change if the repository has another name
+
+intro: >-
+  Poems I've written, and poems by others that I keep coming back to.
+  [[TODO: a line or two in your own words, or delete this placeholder]]
+
+order: newest        # newest | oldest | manual (manual uses `position:` in each poem)
+
+poems_heading: Poems
+anthology_heading: Poems by others
+anthology_intro: Old enough to be in the public domain, so they're printed here in full.
+elsewhere_intro: Newer poems live where they were published. These are links, with a note on why.
+
+links:
+  - {label: Research, url: "https://bmandrade.github.io/"}
+
+rights: "Poems in the first section © Benedick Andrade. The others are in the public domain or linked to their publishers."

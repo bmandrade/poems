@@ -1,0 +1,106 @@
+/* A small book on a screen: one Garamond, generous space, the poem in the middle,
+   nothing competing with it. No scripts, no motion. */
+
+:root {
+  --ink: #23221f;
+  --muted: #76716a;
+  --faint: #e6e1d8;
+  --paper: #fcfbf8;
+  --accent: #2f5a4b;
+  --todo-bg: #fff1bf;
+  --todo-line: #a8820f;
+  --serif: "EB Garamond", Garamond, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e7e2d8; --muted: #a59f95; --faint: #33302b; --paper: #171614;
+          --accent: #9cc7b5; --todo-bg: #3d3416; --todo-line: #caa53a; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0 auto; max-width: 36rem; padding: 2.2rem 1.4rem 3rem;
+  background: var(--paper); color: var(--ink);
+  font-family: var(--serif); font-size: 1.3125rem; line-height: 1.55;
+  font-variant-numeric: oldstyle-nums proportional-nums; font-kerning: normal;
+  text-rendering: optimizeLegibility;
+}
+@media (max-width: 600px) { body { font-size: 1.1875rem; padding: 1.4rem 1.15rem 2.5rem; } }
+
+a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: .16em;
+    text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+.skip { position: absolute; left: -999px; top: .5rem; background: var(--ink); color: var(--paper); padding: .3rem .7rem; }
+.skip:focus { left: .5rem; }
+
+/* header and footer: small capitals, out of the way */
+header.site { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: .3rem 1rem; margin-bottom: 3.5rem; font-variant: small-caps; letter-spacing: .05em; }
+header.site .title { color: var(--ink); text-decoration: none; font-size: 1.05rem; }
+header.site nav { display: flex; gap: 1.1rem; font-size: 1rem; }
+header.site nav a { color: var(--muted); text-decoration: none; padding: .35rem 0; }
+header.site nav a:hover { color: var(--ink); }
+footer.site { margin-top: 5rem; padding-top: 1rem; border-top: 1px solid var(--faint);
+  color: var(--muted); font-size: .9rem; text-align: center; }
+footer.site p { margin: .2rem 0; }
+footer.site a { color: var(--muted); }
+
+h1, h2, h3 { font-weight: 500; line-height: 1.2; }
+h1 { font-size: 2rem; margin: 0 0 1.5rem; text-align: center; text-wrap: balance; }
+h1.home { font-size: 2.6rem; margin-bottom: .2rem; letter-spacing: .01em; }
+h2 { font-size: 1rem; font-variant: small-caps; letter-spacing: .12em; text-transform: lowercase;
+  color: var(--muted); text-align: center; margin: 3.5rem 0 1.2rem; }
+h3 { font-size: 1.05rem; font-style: italic; font-weight: 400; margin: 2.4rem 0 .4rem; text-align: center; }
+p { margin: 0 0 1rem; }
+.subtitle { text-align: center; color: var(--muted); font-style: italic; margin: 0 0 2rem; }
+.intro { margin: 0 auto; max-width: 30rem; }
+.note { color: var(--muted); font-size: .95em; text-align: center; font-style: italic; }
+.empty { text-align: center; color: var(--muted); font-style: italic; }
+
+/* contents pages */
+ol.contents, ul.elsewhere { list-style: none; padding: 0; margin: 0 auto; max-width: 28rem; }
+ol.contents li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: .3rem 0; border-bottom: 1px dotted var(--faint); }
+ol.contents a { text-decoration: none; color: var(--ink); }
+ol.contents a:hover { color: var(--accent); }
+.year, .by { color: var(--muted); font-size: .88em; white-space: nowrap; }
+.by { font-style: italic; white-space: normal; text-align: right; }
+ul.elsewhere li { margin-bottom: .9rem; }
+ul.elsewhere .why { display: block; color: var(--muted); font-size: .92em; }
+
+/* the poem */
+article.poem { margin: 0 auto; }
+.attribution { text-align: center; font-variant: small-caps; letter-spacing: .06em; color: var(--muted);
+  margin: -1rem 0 2rem; }
+.epigraph { font-style: italic; color: var(--muted); max-width: 24rem; margin: 0 auto 2rem; font-size: .95em; }
+.verse { width: fit-content; max-width: 100%; margin: 0 auto; }
+.stanza { margin: 0 0 1.25em; }
+.line { display: block; padding-left: calc(1.4em + var(--i, 0) * .45em); text-indent: -1.4em; }
+.line:empty::after { content: "\00a0"; }
+hr.break { border: 0; margin: 1.6em auto; text-align: center; }
+hr.break::after { content: "*  *  *"; color: var(--muted); letter-spacing: .3em; white-space: pre; }
+.colophon { margin-top: 2rem; text-align: center; color: var(--muted); font-size: .9em; font-style: italic; }
+aside.afterword { margin: 3rem auto 0; max-width: 30rem; padding-top: 1.2rem; border-top: 1px solid var(--faint);
+  font-size: .95em; color: var(--muted); }
+nav.pager { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; margin-top: 3.5rem;
+  font-size: .95rem; font-variant: small-caps; letter-spacing: .04em; }
+nav.pager span:last-child { text-align: right; }
+nav.pager a { color: var(--muted); text-decoration: none; padding: .4rem 0; display: inline-block; }
+nav.pager a:hover { color: var(--accent); }
+@media (max-width: 600px) {
+  nav.pager { grid-template-columns: 1fr 1fr; }
+  nav.pager > a { grid-column: 1 / -1; grid-row: 2; text-align: center; }
+}
+
+.prose { max-width: 30rem; margin: 0 auto; }
+
+.todo { background: var(--todo-bg); border-bottom: 1px dashed var(--todo-line);
+  font-family: -apple-system, "Segoe UI", Arial, sans-serif; font-size: .7em; font-style: normal;
+  font-variant: normal; letter-spacing: 0; padding: 0 .25rem; }
+.todo::before { content: "to fill in: "; font-weight: 600; }
+
+@media print {
+  header.site nav, footer.site, nav.pager, .skip { display: none; }
+  body { max-width: none; font-size: 12pt; }
+}

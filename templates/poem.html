@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block main %}
+<article class="poem">
+  <h1>{{ poem.title }}</h1>
+  {% if poem.kind == "anthology" %}
+  <p class="attribution">{{ poem.author }}{% if poem.year %} <span class="year">({{ poem.year }})</span>{% endif %}</p>
+  {% endif %}
+  {% if poem.epigraph %}<p class="epigraph">{{ poem.epigraph | md }}</p>{% endif %}
+  <div class="verse">
+{{ poem_html }}
+  </div>
+  {% if poem.kind == "poem" and (poem.date or poem.place) %}
+  <p class="colophon">{{ poem.place or "" }}{% if poem.place and poem.date %}, {% endif %}{{ poem.date | year if poem.date else "" }}</p>
+  {% endif %}
+  {% if poem.kind == "anthology" and poem.source_url %}
+  <p class="colophon">Text: <a href="{{ poem.source_url }}">{{ poem.source_label or "source" }}</a>{% if poem.public_domain %} · public domain{% endif %}</p>
+  {% endif %}
+</article>
+
+{% if poem.note %}
+<aside class="afterword" aria-label="Note">
+{{ poem.note | mdblock }}
+</aside>
+{% endif %}
+
+<nav class="pager" aria-label="More poems">
+  <span>{% if prev %}<a href="{{ root }}{{ prev.url }}" rel="prev">← {{ prev.title }}</a>{% endif %}</span>
+  <a href="{{ root }}index.html#{{ 'poems' if poem.kind == 'poem' else 'anthology' }}">Contents</a>
+  <span>{% if next %}<a href="{{ root }}{{ next.url }}" rel="next">{{ next.title }} →</a>{% endif %}</span>
+</nav>
+{% endblock %}

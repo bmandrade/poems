@@ -1,0 +1,11 @@
+# Poems by others that are still in copyright: link to where they are published,
+# never paste the text. Each item: title, author, url, note (why you'd send someone there).
+items:
+  - title: "When I Heard the Learn’d Poet"
+    author: Scott Aaronson
+    url: https://scottaaronson.com/writings/whitman.html
+    note: "A computer scientist's reply to Whitman's astronomer poem, written as a parody of it. Read the two together. [[TODO: your own note]]"
+  - title: "[[TODO: title]]"
+    author: "[[TODO: poet]]"
+    url: ""
+    note: "[[TODO: why this one]]"

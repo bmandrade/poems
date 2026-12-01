@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if meta.title %}{{ meta.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ meta.description | plain }}">
+<meta name="author" content="{{ site.author }}">
+<link rel="canonical" href="{{ meta.canonical }}">
+<meta property="og:title" content="{{ meta.title or site.title }}">
+<meta property="og:description" content="{{ meta.description | plain }}">
+<meta property="og:url" content="{{ meta.canonical }}">
+<meta property="og:type" content="{{ meta.og_type }}">
+<meta property="og:site_name" content="{{ site.title }}">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#fcfbf8">
+<link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ root }}feed.xml">
+<link rel="preload" href="{{ root }}fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ root }}fonts/fonts.css">
+<link rel="stylesheet" href="{{ root }}style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+  <a class="title" href="{{ root }}index.html">{{ site.title }}</a>
+  <nav aria-label="Main">
+    <a href="{{ root }}index.html#poems">Poems</a>
+    <a href="{{ root }}index.html#anthology">Others</a>
+    <a href="{{ root }}about.html">About</a>
+  </nav>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site">
+  <p>{{ site.author }}{% for l in site.links %} · <a href="{{ l.url }}">{{ l.label }}</a>{% endfor %} · <a href="{{ root }}feed.xml">RSS</a></p>
+  {% if site.rights %}<p>{{ site.rights | md }}</p>{% endif %}
+</footer>
+</body>
+</html>

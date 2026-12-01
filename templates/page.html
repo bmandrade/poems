@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>{{ meta.title }}</h1>
+<div class="prose">{{ body | mdblock }}</div>
+{% endblock %}
